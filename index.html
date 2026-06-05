@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Páginas Web & Landing Pages · Cúcuta</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: #e4e2dc;
+  --border2: #d0cec7;
+  --accent: #1a6b3c;
+  --accent-light: #e8f5ee;
+  --accent2: #e67e22;
+  --accent2-light: #fef3e8;
+  --text: #1a1916;
+  --muted: #6b6861;
+  --muted2: #9a9790;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(247,246,243,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--text); }
+.logo span { color: var(--accent); }
+.nav-cta {
+  background: var(--accent); color: #fff;
+  padding: 0.5rem 1.2rem; border-radius: 4px;
+  font-weight: 600; font-size: 0.83rem; text-decoration: none;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: #155a32; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 7rem 2rem 4rem;
+  position: relative; overflow: hidden;
+  background: #ffffff;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 30%, #e8f5ee 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--accent-light); border: 1px solid #c3e4d0;
+  padding: 0.3rem 1rem; border-radius: 100px;
+  font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600; margin-bottom: 1.6rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.5s ease both;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 800; line-height: 1.07;
+  letter-spacing: -0.04em; color: var(--text);
+  position: relative; z-index: 1;
+  animation: fadeUp 0.5s 0.08s ease both;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p {
+  max-width: 440px; font-size: 0.95rem;
+  color: var(--muted); margin: 1.1rem auto 2rem;
+  line-height: 1.7; position: relative; z-index: 1;
+  animation: fadeUp 0.5s 0.16s ease both;
+}
+.hero-btns {
+  display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.5s 0.24s ease both;
+}
+.btn-primary {
+  background: var(--accent); color: #fff;
+  padding: 0.8rem 1.8rem; border-radius: 4px;
+  font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: #155a32; transform: translateY(-1px); }
+.btn-ghost {
+  border: 1.5px solid var(--border2); color: var(--text);
+  padding: 0.8rem 1.8rem; border-radius: 4px;
+  font-weight: 500; font-size: 0.88rem;
+  text-decoration: none; transition: border-color 0.2s, transform 0.15s;
+  display: inline-block; background: transparent;
+}
+.btn-ghost:hover { border-color: var(--muted); transform: translateY(-1px); }
+
+/* STATS BAR */
+.stats-bar {
+  display: flex; justify-content: center;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.stat {
+  flex: 1; text-align: center; padding: 1.4rem 1rem;
+  border-right: 1px solid var(--border);
+  max-width: 220px;
+}
+.stat:last-child { border-right: none; }
+.stat-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--accent); display: block; }
+.stat-label { font-size: 0.71rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* SECTIONS */
+section { padding: 5rem 2rem; max-width: 1000px; margin: 0 auto; }
+.section-label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 0.6rem; }
+.section-title { font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.4rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 0.65rem; }
+.section-sub { font-size: 0.9rem; color: var(--muted); max-width: 420px; line-height: 1.65; }
+.plans-header { margin-bottom: 2.5rem; }
+
+/* PLANS GRID */
+.plans-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.plan {
+  background: var(--card); padding: 2rem 1.75rem;
+  display: flex; flex-direction: column;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  transition: box-shadow 0.2s, transform 0.2s;
+  position: relative; overflow: hidden;
+}
+.plan:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.09); transform: translateY(-2px); }
+.plan.featured { border-color: var(--accent); background: #fafffe; }
+.plan-badge {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--accent); color: #fff;
+  font-size: 0.66rem; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 0.25rem 0.65rem; border-radius: 100px;
+}
+.plan-icon { font-size: 1.4rem; margin-bottom: 0.8rem; }
+.plan-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; margin-bottom: 0.25rem; }
+.plan-tagline { font-size: 0.78rem; color: var(--muted); margin-bottom: 1.2rem; font-style: italic; }
+.plan-price { font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.15rem; color: var(--accent); }
+.plan-price-note { font-size: 0.74rem; color: var(--muted2); margin-bottom: 1.4rem; }
+.plan-divider { border: none; border-top: 1px solid var(--border); margin: 0 0 1.2rem; }
+.feature { display: flex; gap: 0.5rem; align-items: flex-start; margin-bottom: 0.55rem; font-size: 0.83rem; }
+.feature-check { color: var(--accent); font-size: 0.82rem; margin-top: 2px; flex-shrink: 0; font-weight: 700; }
+.feature-text { color: var(--muted); line-height: 1.45; }
+.plan-cta {
+  margin-top: auto; padding-top: 1.5rem;
+  display: block; text-align: center;
+  background: transparent; border: 1.5px solid var(--border2);
+  color: var(--text); padding: 0.75rem;
+  border-radius: 6px; text-decoration: none;
+  font-weight: 600; font-size: 0.85rem;
+  transition: all 0.2s; cursor: pointer;
+}
+.plan.featured .plan-cta { background: var(--accent); color: #fff; border-color: var(--accent); }
+.plan:not(.featured) .plan-cta:hover { border-color: var(--text); background: var(--bg); }
+.plan.featured .plan-cta:hover { background: #155a32; }
+.delivery-row { display: flex; gap: 0.6rem; margin-top: 1.2rem; flex-wrap: wrap; }
+.delivery-tag { font-size: 0.73rem; padding: 0.28rem 0.65rem; border: 1px solid var(--border); border-radius: 100px; color: var(--muted); }
+
+/* EXAMPLES */
+.examples-section { border-top: 1px solid var(--border); background: #fff; max-width: 100%; padding: 5rem 0; }
+.examples-inner { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+.tabs { display: flex; gap: 0; margin-bottom: 2.5rem; border-bottom: 1.5px solid var(--border); }
+.tab {
+  padding: 0.7rem 1.4rem; cursor: pointer;
+  font-size: 0.83rem; font-weight: 600;
+  color: var(--muted2); border: none; background: none;
+  border-bottom: 2.5px solid transparent; margin-bottom: -1.5px;
+  font-family: var(--font-body); transition: all 0.18s;
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab:hover:not(.active) { color: var(--text); }
+
+.example-pane { display: none; }
+.example-pane.active { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; align-items: start; }
+
+.example-plan-badge {
+  display: inline-block; font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.22rem 0.65rem; border-radius: 100px; margin-bottom: 0.9rem;
+}
+.badge-basic { background: var(--accent-light); color: var(--accent); border: 1px solid #c3e4d0; }
+.badge-pro { background: #fff3e0; color: #b35b00; border: 1px solid #ffd599; }
+.badge-premium { background: #f0edff; color: #5433c1; border: 1px solid #c9bfff; }
+
+.example-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.65rem; }
+.example-desc { font-size: 0.87rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+.example-features { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.example-features li { font-size: 0.83rem; color: var(--text); display: flex; gap: 0.55rem; align-items: flex-start; line-height: 1.45; }
+.example-features li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+/* BROWSER MOCKUP SHELL */
+.browser {
+  border: 1.5px solid var(--border2); border-radius: 10px;
+  overflow: hidden; background: #fff;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.12);
+}
+.browser-bar {
+  background: #f0eee9; padding: 0.55rem 0.9rem;
+  display: flex; align-items: center; gap: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.dot-r { background: #ff5f56; }
+.dot-y { background: #ffbd2e; }
+.dot-g { background: #27c93f; }
+.browser-url {
+  flex: 1; background: #fff; border: 1px solid var(--border);
+  border-radius: 4px; padding: 0.18rem 0.65rem;
+  font-size: 0.7rem; color: var(--muted); margin-left: 0.4rem;
+}
+.browser-body { overflow: hidden; }
+
+/* ── MOCKUP BÁSICO: Peluquería – fondo blanco cálido ── */
+.mk-basic { background: #fffdf9; font-family: var(--font-body); }
+.mk-basic-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.65rem 1rem; border-bottom: 1px solid #f0ece4;
+  background: #fff;
+}
+.mk-basic-logo { font-weight: 700; font-size: 0.82rem; color: #2c1a0e; display: flex; align-items: center; gap: 0.3rem; }
+.mk-basic-logo-dot { width: 7px; height: 7px; border-radius: 50%; background: #c0392b; }
+.mk-basic-wa { background: #25d366; color: #fff; font-size: 0.67rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 3px; }
+.mk-basic-hero { padding: 1.5rem 1rem 1.2rem; text-align: center; background: linear-gradient(160deg, #fff9f5 0%, #fff3ec 100%); }
+.mk-basic-hero-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: #c0392b; font-weight: 700; margin-bottom: 0.4rem; }
+.mk-basic-h { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; color: #2c1a0e; line-height: 1.15; margin-bottom: 0.35rem; }
+.mk-basic-sub { font-size: 0.68rem; color: #9a7060; margin-bottom: 0.9rem; }
+.mk-basic-cta { display: inline-block; background: #25d366; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 0.38rem 0.9rem; border-radius: 4px; }
+.mk-basic-services { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.5rem; padding: 1rem; }
+.mk-svc { background: #fff; border: 1px solid #f0ece4; border-radius: 6px; padding: 0.65rem 0.4rem; text-align: center; }
+.mk-svc-ico { font-size: 1.1rem; margin-bottom: 0.2rem; }
+.mk-svc-name { font-size: 0.65rem; font-weight: 600; color: #2c1a0e; }
+.mk-svc-price { font-size: 0.6rem; color: #c0392b; font-weight: 600; margin-top: 0.1rem; }
+.mk-basic-footer { background: #2c1a0e; color: #c8a88a; font-size: 0.62rem; text-align: center; padding: 0.5rem; }
+
+/* ── MOCKUP PRO: Clínica – fondo blanco azul ── */
+.mk-pro { background: #f8faff; font-family: var(--font-body); }
+.mk-pro-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.65rem 1rem; background: #fff;
+  border-bottom: 1px solid #e8eef8;
+}
+.mk-pro-logo { font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; color: #1a3a8f; }
+.mk-pro-logo span { color: #e67e22; }
+.mk-pro-links { display: flex; gap: 0.7rem; }
+.mk-pro-link { font-size: 0.65rem; color: #5a6a8a; font-weight: 500; }
+.mk-pro-cta-nav { background: #1a3a8f; color: #fff; font-size: 0.65rem; font-weight: 700; padding: 0.22rem 0.6rem; border-radius: 3px; }
+.mk-pro-hero { padding: 1.4rem 1rem; background: linear-gradient(135deg, #1a3a8f 0%, #0d2466 100%); color: #fff; }
+.mk-pro-badge { display: inline-block; background: rgba(255,255,255,0.15); font-size: 0.6rem; padding: 0.2rem 0.55rem; border-radius: 100px; color: #c8d8ff; margin-bottom: 0.5rem; letter-spacing: 0.07em; }
+.mk-pro-h { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.35rem; }
+.mk-pro-sub { font-size: 0.67rem; color: #9db4e0; margin-bottom: 0.85rem; }
+.mk-pro-btns { display: flex; gap: 0.4rem; }
+.mk-pro-btn { background: #e67e22; color: #fff; font-size: 0.67rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 3px; }
+.mk-pro-ghost { border: 1px solid rgba(255,255,255,0.3); color: #fff; font-size: 0.67rem; padding: 0.3rem 0.7rem; border-radius: 3px; }
+.mk-pro-stats { display: grid; grid-template-columns: repeat(3,1fr); background: #fff; border-top: 1px solid #e8eef8; }
+.mk-pro-stat { padding: 0.65rem 0.7rem; border-right: 1px solid #e8eef8; text-align: center; }
+.mk-pro-stat:last-child { border-right: none; }
+.mk-pro-stat-n { font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; color: #1a3a8f; }
+.mk-pro-stat-l { font-size: 0.58rem; color: #8a9ab5; text-transform: uppercase; letter-spacing: 0.05em; }
+.mk-pro-services { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.5rem; padding: 0.8rem; background: #f8faff; }
+.mk-pro-svc { background: #fff; border: 1px solid #e8eef8; border-radius: 6px; padding: 0.65rem 0.75rem; display: flex; gap: 0.5rem; align-items: flex-start; }
+.mk-pro-svc-ico { width: 22px; height: 22px; border-radius: 5px; background: #e8eef8; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0; }
+.mk-pro-svc-name { font-size: 0.65rem; font-weight: 600; color: #1a3a8f; }
+.mk-pro-svc-desc { font-size: 0.58rem; color: #8a9ab5; margin-top: 0.1rem; }
+
+/* ── MOCKUP PREMIUM: Tienda ropa – fondo blanco editorial ── */
+.mk-prem { background: #fff; font-family: var(--font-body); }
+.mk-prem-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.6rem 1rem; background: #fff;
+  border-bottom: 1px solid #f0ede8;
+}
+.mk-prem-logo { font-family: var(--font-display); font-size: 0.9rem; font-weight: 800; color: #1a1916; letter-spacing: -0.02em; }
+.mk-prem-logo em { font-style: normal; color: #7b4fcf; }
+.mk-prem-nav-r { display: flex; gap: 0.5rem; align-items: center; }
+.mk-prem-link { font-size: 0.63rem; color: #9a9790; }
+.mk-prem-cart { background: #1a1916; color: #fff; font-size: 0.63rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 3px; }
+.mk-prem-banner { background: #7b4fcf; color: #fff; font-size: 0.62rem; text-align: center; padding: 0.3rem; letter-spacing: 0.05em; }
+.mk-prem-hero { display: grid; grid-template-columns: 1fr 1fr; }
+.mk-prem-hero-txt { padding: 1.2rem 0.9rem; display: flex; flex-direction: column; justify-content: center; }
+.mk-prem-hero-tag { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.1em; color: #7b4fcf; font-weight: 700; margin-bottom: 0.4rem; }
+.mk-prem-h { font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: #1a1916; line-height: 1.15; margin-bottom: 0.35rem; }
+.mk-prem-price-tag { font-size: 0.75rem; font-weight: 700; color: #7b4fcf; margin-bottom: 0.6rem; }
+.mk-prem-price-tag s { color: #b0aaa5; font-weight: 400; font-size: 0.68rem; margin-right: 0.3rem; }
+.mk-prem-btn { background: #1a1916; color: #fff; font-size: 0.68rem; font-weight: 700; padding: 0.35rem 0.7rem; border-radius: 3px; display: inline-block; }
+.mk-prem-hero-img { background: linear-gradient(160deg, #f3eeff 0%, #e6d8ff 100%); display: flex; align-items: center; justify-content: center; min-height: 110px; font-size: 2.5rem; }
+.mk-prem-products { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border-top: 1px solid #f0ede8; }
+.mk-prem-prod { padding: 0; border-right: 1px solid #f0ede8; }
+.mk-prem-prod:last-child { border-right: none; }
+.mk-prem-prod-img { height: 55px; }
+.mk-prem-prod-info { padding: 0.35rem 0.5rem 0.5rem; }
+.mk-prem-prod-name { font-size: 0.62rem; font-weight: 600; color: #1a1916; margin-bottom: 0.1rem; }
+.mk-prem-prod-price { font-size: 0.6rem; color: #7b4fcf; font-weight: 700; }
+.mk-prem-prod-og { font-size: 0.55rem; color: #b0aaa5; text-decoration: line-through; }
+.mk-prem-footer-strip { background: #1a1916; color: #9a9790; font-size: 0.6rem; padding: 0.4rem 1rem; display: flex; justify-content: space-between; }
+
+/* FAQ */
+.faq-section { border-top: 1px solid var(--border); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.faq-item { padding: 1.2rem 1.25rem; background: #fff; border-radius: 8px; border: 1.5px solid var(--border); }
+.faq-q { font-weight: 600; font-size: 0.86rem; margin-bottom: 0.35rem; line-height: 1.4; color: var(--text); }
+.faq-a { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+/* CTA FINAL */
+.cta-section {
+  text-align: center; padding: 6rem 2rem;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(160deg, #f0faf5 0%, #e8f5ee 100%);
+}
+.cta-section h2 { font-family: var(--font-display); font-size: clamp(1.7rem, 3.8vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 0.7rem; color: var(--text); }
+.cta-section h2 em { font-style: normal; color: var(--accent); }
+.cta-section p { color: var(--muted); margin-bottom: 1.8rem; font-size: 0.93rem; }
+.wa-btn {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  background: #25d366; color: #fff;
+  padding: 0.95rem 2rem; border-radius: 6px;
+  font-weight: 700; font-size: 0.95rem;
+  text-decoration: none; transition: background 0.2s, transform 0.15s;
+}
+.wa-btn:hover { background: #1fb559; transform: translateY(-2px); }
+
+/* FOOTER */
+footer { text-align: center; padding: 1.8rem; border-top: 1px solid var(--border); font-size: 0.77rem; color: var(--muted2); background: #fff; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.2rem; }
+  .example-pane.active { grid-template-columns: 1fr; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .stats-bar { flex-wrap: wrap; }
+  .stat { min-width: 50%; }
+  .mk-prem-hero { grid-template-columns: 1fr; }
+  .mk-prem-hero-img { min-height: 70px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">web<span>cúcuta</span></div>
+  <a href="#planes" class="nav-cta">Ver planes</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🚀 Páginas web profesionales en Cúcuta</div>
+  <h1>Tu negocio<br><em>visible en internet</em><br>desde hoy</h1>
+  <p>Diseño y desarrollo de landing pages y sitios web para negocios en Cúcuta. Resultados reales, precios justos.</p>
+  <div class="hero-btns">
+    <a href="#planes" class="btn-primary">Ver planes y precios</a>
+    <a href="#ejemplos" class="btn-ghost">Ver ejemplos</a>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar reveal">
+  <div class="stat"><span class="stat-num">3</span><span class="stat-label">Planes disponibles</span></div>
+  <div class="stat"><span class="stat-num">7 días</span><span class="stat-label">Entrega plan básico</span></div>
+  <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Responsive & móvil</span></div>
+  <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Tu negocio en línea</span></div>
+</div>
+
+<!-- PLANES -->
+<section id="planes" class="reveal">
+  <div class="plans-header">
+    <div class="section-label">Planes & precios</div>
+    <h2 class="section-title">Elige el plan<br>que necesitas</h2>
+    <p class="section-sub">Sin costos ocultos. Plan Básico pago único. Profesional y Premium: 50% para iniciar y 50% al entregar.</p>
+    <div class="delivery-row">
+      <span class="delivery-tag">💳 50% anticipo</span>
+      <span class="delivery-tag">📱 WhatsApp incluido</span>
+      <span class="delivery-tag">📍 Cúcuta, Colombia</span>
+    </div>
+  </div>
+
+  <div class="plans-grid">
+    <div class="plan">
+      <div class="plan-icon">⚡</div>
+      <div class="plan-name">Básico</div>
+      <div class="plan-tagline">"Quiero que me encuentren en internet"</div>
+      <div class="plan-price">$500.000</div>
+      <div class="plan-price-note">COP · Entrega en máx. 7 días hábiles</div>
+      <hr class="plan-divider">
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Landing page de 1 página completa</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Hasta 5 secciones (inicio, servicios, contacto…)</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Diseño responsive para celular y computador</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Botón directo a WhatsApp</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Formulario de contacto</span></div>
+      <a href="https://wa.me/573142328436?text=Hola,%20me%20interesa%20el%20plan%20b%C3%A1sico" class="plan-cta" target="_blank">Quiero este plan →</a>
+    </div>
+
+    <div class="plan featured">
+      <div class="plan-badge">Más popular</div>
+      <div class="plan-icon">🚀</div>
+      <div class="plan-name">Profesional</div>
+      <div class="plan-tagline">"Quiero una web completa y de impacto"</div>
+      <div class="plan-price">$1.000.000</div>
+      <div class="plan-price-note">COP · Entrega en 10–15 días hábiles</div>
+      <hr class="plan-divider">
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Sitio web de 3 a 5 páginas</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Diseño personalizado con tu marca</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Galería de productos o portafolio</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">SEO básico configurado</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Google Maps + redes sociales</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">1 mes de soporte (correcciones y ajustes menores)</span></div>
+      <a href="https://wa.me/573142328436?text=Hola,%20me%20interesa%20el%20plan%20profesional" class="plan-cta" target="_blank">Quiero este plan →</a>
+    </div>
+
+    <div class="plan">
+      <div class="plan-icon">👑</div>
+      <div class="plan-name">Premium</div>
+      <div class="plan-tagline">"Quiero vender en línea y crecer"</div>
+      <div class="plan-price">$2.000.000</div>
+      <div class="plan-price-note">COP · Entrega en 20–30 días hábiles</div>
+      <hr class="plan-divider">
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Sitio web completo (+6 páginas)</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Tienda online o sistema de reservas</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Diseño UI/UX personalizado</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">SEO avanzado + velocidad optimizada</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Panel CMS para editar tú mismo</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Pagos en línea (PSE, Nequi, tarjeta)</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">3 meses de soporte (correcciones y ajustes menores)</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Hosting incluido año 1 (desde el año 2 lo asumes tú)</span></div>
+      <a href="https://wa.me/573142328436?text=Hola,%20me%20interesa%20el%20plan%20premium" class="plan-cta" target="_blank">Quiero este plan →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EJEMPLOS -->
+<div class="examples-section reveal" id="ejemplos">
+  <div class="examples-inner">
+    <div class="plans-header">
+      <div class="section-label">Ejemplos reales</div>
+      <h2 class="section-title">¿Cómo queda cada plan?</h2>
+      <p class="section-sub">Así se ve un sitio típico para cada tipo de negocio.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('basic', this)">⚡ Plan Básico</button>
+      <button class="tab" onclick="showTab('pro', this)">🚀 Plan Profesional</button>
+      <button class="tab" onclick="showTab('premium', this)">👑 Plan Premium</button>
+    </div>
+
+    <!-- BASIC -->
+    <div class="example-pane active" id="pane-basic">
+      <div class="example-info">
+        <span class="example-plan-badge badge-basic">Plan Básico</span>
+        <h3 class="example-title">Landing page para peluquería o negocio local</h3>
+        <p class="example-desc">Una sola página bien estructurada que muestra tus servicios, dónde estás y cómo contactarte. Perfecta para negocios que aún no tienen presencia digital.</p>
+        <ul class="example-features">
+          <li>Diseño limpio y profesional en fondo claro</li>
+          <li>Botón de WhatsApp para contacto directo</li>
+          <li>Secciones de servicios con precios</li>
+          <li>Se ve bien en celular y computador</li>
+          <li>Lista en menos de una semana</li>
+        </ul>
+      </div>
+      <div>
+        <div class="browser">
+          <div class="browser-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+            <div class="browser-url">peluqueriabella.com</div>
+          </div>
+          <div class="browser-body">
+            <div class="mk-basic">
+              <div class="mk-basic-nav">
+                <div class="mk-basic-logo"><div class="mk-basic-logo-dot"></div>Bella Peluquería</div>
+                <div class="mk-basic-wa">💬 WhatsApp</div>
+              </div>
+              <div class="mk-basic-hero">
+                <div class="mk-basic-hero-label">Estilismo profesional · Cúcuta</div>
+                <div class="mk-basic-h">Tu cabello,<br>nuestra pasión</div>
+                <div class="mk-basic-sub">Lun–Sáb 8am–7pm · Centro de Cúcuta</div>
+                <div class="mk-basic-cta">💬 Pedir cita por WhatsApp</div>
+              </div>
+              <div class="mk-basic-services">
+                <div class="mk-svc"><div class="mk-svc-ico">✂️</div><div class="mk-svc-name">Corte</div><div class="mk-svc-price">$15.000</div></div>
+                <div class="mk-svc"><div class="mk-svc-ico">💅</div><div class="mk-svc-name">Tinte</div><div class="mk-svc-price">$35.000</div></div>
+                <div class="mk-svc"><div class="mk-svc-ico">💆</div><div class="mk-svc-name">Keratina</div><div class="mk-svc-price">$60.000</div></div>
+              </div>
+              <div class="mk-basic-footer">📍 Cl. 10 #5-42, Cúcuta · ☎ 314 232 8436</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRO -->
+    <div class="example-pane" id="pane-pro">
+      <div class="example-info">
+        <span class="example-plan-badge badge-pro">Plan Profesional</span>
+        <h3 class="example-title">Sitio completo para clínica o consultorio</h3>
+        <p class="example-desc">Varias páginas con diseño de marca fuerte. Ideal para clínicas, consultorios, estudios, agencias o cualquier negocio que quiera transmitir confianza y profesionalismo.</p>
+        <ul class="example-features">
+          <li>Diseño con identidad visual de tu marca</li>
+          <li>Páginas de inicio, servicios, nosotros y contacto</li>
+          <li>Estadísticas y logros destacados</li>
+          <li>Posicionamiento en Google (SEO básico)</li>
+          <li>Soporte durante el primer mes</li>
+        </ul>
+      </div>
+      <div>
+        <div class="browser">
+          <div class="browser-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+            <div class="browser-url">clinicasamaritan.com.co</div>
+          </div>
+          <div class="browser-body">
+            <div class="mk-pro">
+              <div class="mk-pro-nav">
+                <div class="mk-pro-logo">Clínica <span>Samaritán</span></div>
+                <div class="mk-pro-links">
+                  <div class="mk-pro-link">Servicios</div>
+                  <div class="mk-pro-link">Médicos</div>
+                  <div class="mk-pro-cta-nav">📅 Cita</div>
+                </div>
+              </div>
+              <div class="mk-pro-hero">
+                <div class="mk-pro-badge">Clínica · Cúcuta, Norte de Santander</div>
+                <div class="mk-pro-h">Tu salud en las<br>mejores manos</div>
+                <div class="mk-pro-sub">Atención médica especializada con más de 15 años de experiencia</div>
+                <div class="mk-pro-btns">
+                  <div class="mk-pro-btn">📅 Pedir cita</div>
+                  <div class="mk-pro-ghost">Ver especialidades</div>
+                </div>
+              </div>
+              <div class="mk-pro-stats">
+                <div class="mk-pro-stat"><div class="mk-pro-stat-n">15+</div><div class="mk-pro-stat-l">Años</div></div>
+                <div class="mk-pro-stat"><div class="mk-pro-stat-n">8.000+</div><div class="mk-pro-stat-l">Pacientes</div></div>
+                <div class="mk-pro-stat"><div class="mk-pro-stat-n">12</div><div class="mk-pro-stat-l">Especialistas</div></div>
+              </div>
+              <div class="mk-pro-services">
+                <div class="mk-pro-svc"><div class="mk-pro-svc-ico">🦷</div><div><div class="mk-pro-svc-name">Odontología</div><div class="mk-pro-svc-desc">Limpieza y estética dental</div></div></div>
+                <div class="mk-pro-svc"><div class="mk-pro-svc-ico">🫀</div><div><div class="mk-pro-svc-name">Cardiología</div><div class="mk-pro-svc-desc">Revisiones y electrocardiograma</div></div></div>
+                <div class="mk-pro-svc"><div class="mk-pro-svc-ico">🧠</div><div><div class="mk-pro-svc-name">Neurología</div><div class="mk-pro-svc-desc">Consulta y diagnóstico</div></div></div>
+                <div class="mk-pro-svc"><div class="mk-pro-svc-ico">👶</div><div><div class="mk-pro-svc-name">Pediatría</div><div class="mk-pro-svc-desc">Control y vacunación</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="example-pane" id="pane-premium">
+      <div class="example-info">
+        <span class="example-plan-badge badge-premium">Plan Premium</span>
+        <h3 class="example-title">Tienda online para ropa y accesorios</h3>
+        <p class="example-desc">Una tienda en línea completa con catálogo, carrito de compras y pagos integrados. Tus clientes pueden comprar desde el celular a cualquier hora.</p>
+        <ul class="example-features">
+          <li>Catálogo con fotos, tallas y colores</li>
+          <li>Carrito y pagos con PSE, Nequi, tarjeta</li>
+          <li>Panel para gestionar productos sin código</li>
+          <li>Velocidad y SEO avanzado</li>
+          <li>Hosting incluido el primer año</li>
+        </ul>
+      </div>
+      <div>
+        <div class="browser">
+          <div class="browser-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+            <div class="browser-url">modanorte.com.co</div>
+          </div>
+          <div class="browser-body">
+            <div class="mk-prem">
+              <div class="mk-prem-nav">
+                <div class="mk-prem-logo">moda<em>norte</em></div>
+                <div class="mk-prem-nav-r">
+                  <div class="mk-prem-link">Mujer</div>
+                  <div class="mk-prem-link">Hombre</div>
+                  <div class="mk-prem-cart">🛒 2</div>
+                </div>
+              </div>
+              <div class="mk-prem-banner">🏷️ ENVÍO GRATIS en compras mayores a $80.000 · Todo Colombia</div>
+              <div class="mk-prem-hero">
+                <div class="mk-prem-hero-txt">
+                  <div class="mk-prem-hero-tag">Nueva colección 2025</div>
+                  <div class="mk-prem-h">Moda con<br>estilo propio</div>
+                  <div class="mk-prem-price-tag"><s>$89.000</s>$59.900</div>
+                  <div class="mk-prem-btn">Comprar ahora</div>
+                </div>
+                <div class="mk-prem-hero-img">👗</div>
+              </div>
+              <div class="mk-prem-products">
+                <div class="mk-prem-prod">
+                  <div class="mk-prem-prod-img" style="background: linear-gradient(135deg,#fce4ec,#f48fb1); display:flex;align-items:center;justify-content:center;font-size:1.6rem;">👚</div>
+                  <div class="mk-prem-prod-info"><div class="mk-prem-prod-name">Blusa floral</div><div class="mk-prem-prod-price">$42.000</div></div>
+                </div>
+                <div class="mk-prem-prod">
+                  <div class="mk-prem-prod-img" style="background: linear-gradient(135deg,#e3f2fd,#90caf9); display:flex;align-items:center;justify-content:center;font-size:1.6rem;">👖</div>
+                  <div class="mk-prem-prod-info"><div class="mk-prem-prod-name">Jean slim</div><div class="mk-prem-prod-og">$75.000</div><div class="mk-prem-prod-price">$58.000</div></div>
+                </div>
+                <div class="mk-prem-prod">
+                  <div class="mk-prem-prod-img" style="background: linear-gradient(135deg,#f3e5f5,#ce93d8); display:flex;align-items:center;justify-content:center;font-size:1.6rem;">👜</div>
+                  <div class="mk-prem-prod-info"><div class="mk-prem-prod-name">Bolso urbano</div><div class="mk-prem-prod-price">$65.000</div></div>
+                </div>
+              </div>
+              <div class="mk-prem-footer-strip"><span>PSE · Nequi · Tarjeta</span><span>Envíos a toda Colombia</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MANTENIMIENTO -->
+<section id="mantenimiento" class="reveal" style="border-top: 1px solid var(--border);">
+  <div class="plans-header">
+    <div class="section-label">Mantenimiento mensual</div>
+    <h2 class="section-title">Tu página siempre<br><span style="color:var(--accent)">actualizada</span></h2>
+    <p class="section-sub">Planes opcionales para mantener tu sitio web al día sin preocuparte por nada.</p>
+  </div>
+  <div class="plans-grid">
+
+    <!-- ESENCIAL -->
+    <div class="plan">
+      <div class="plan-icon">🛠️</div>
+      <div class="plan-name">Esencial</div>
+      <div class="plan-tagline">"Quiero mantener mi página activa"</div>
+      <div class="plan-price">$100.000</div>
+      <div class="plan-price-note">COP / mes · Pago anticipado cada mes</div>
+      <hr class="plan-divider">
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Hasta 2 cambios mensuales (textos, imágenes, precios)</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Copias de seguridad del sitio</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Soporte por WhatsApp en horario laboral</span></div>
+      <a href="https://wa.me/573142328436?text=Hola,%20me%20interesa%20el%20mantenimiento%20Esencial" class="plan-cta" target="_blank">Quiero este plan →</a>
+    </div>
+
+    <!-- ESTÁNDAR -->
+    <div class="plan featured">
+      <div class="plan-badge">Recomendado</div>
+      <div class="plan-icon">⚙️</div>
+      <div class="plan-name">Estándar</div>
+      <div class="plan-tagline">"Quiero cambios frecuentes y atención rápida"</div>
+      <div class="plan-price">$200.000</div>
+      <div class="plan-price-note">COP / mes · Pago anticipado cada mes</div>
+      <hr class="plan-divider">
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Hasta 4 cambios mensuales</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Copias de seguridad del sitio</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Soporte prioritario por WhatsApp</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Actualizaciones de seguridad y plugins</span></div>
+      <a href="https://wa.me/573142328436?text=Hola,%20me%20interesa%20el%20mantenimiento%20Est%C3%A1ndar" class="plan-cta" target="_blank">Quiero este plan →</a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="plan">
+      <div class="plan-icon">🚀</div>
+      <div class="plan-name">Premium</div>
+      <div class="plan-tagline">"Quiero máxima atención y resultados"</div>
+      <div class="plan-price">$400.000</div>
+      <div class="plan-price-note">COP / mes · Pago anticipado cada mes</div>
+      <hr class="plan-divider">
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Hasta 8 cambios mensuales</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Copias de seguridad del sitio</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Atención prioritaria 24/7</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Actualizaciones de seguridad y plugins</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Optimización de velocidad y rendimiento</span></div>
+      <div class="feature"><span class="feature-check">✓</span><span class="feature-text">Monitoreo mensual del sitio</span></div>
+      <a href="https://wa.me/573142328436?text=Hola,%20me%20interesa%20el%20mantenimiento%20Premium" class="plan-cta" target="_blank">Quiero este plan →</a>
+    </div>
+
+  </div>
+  <p style="font-size:0.78rem; color:var(--muted2); text-align:center; margin-top:1.2rem;">
+    Los planes de mantenimiento son opcionales y se contratan por separado después de la entrega del sitio web. Se puede cancelar con 15 días de anticipación.
+  </p>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section reveal">
+  <div class="section-label">Preguntas frecuentes</div>
+  <h2 class="section-title">¿Tienes dudas?</h2>
+  <div class="faq-grid">
+    <div class="faq-item"><div class="faq-q">¿Necesito tener dominio y hosting?</div><div class="faq-a">No necesariamente. En el plan Básico y Profesional te asesoro para contratarlo. En el plan Premium el hosting del primer año está incluido — a partir del segundo año tú lo asumes directamente (costo aproximado $80.000–$150.000 COP/año).</div></div>
+    <div class="faq-item"><div class="faq-q">¿Cómo es el proceso de pago?</div><div class="faq-a">Plan Básico: pago del 100% antes de iniciar. Planes Profesional y Premium: 50% para comenzar y 50% al entregar. Puedes pagar por Nequi o transferencia bancaria.</div></div>
+    <div class="faq-item"><div class="faq-q">¿Qué pasa si no me gusta el diseño?</div><div class="faq-a">Antes de empezar hacemos una reunión para entender tu visión. Incluye hasta 2 rondas de revisiones en todos los planes.</div></div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-section reveal" id="wa">
+  <h2>¿Listo para<br><em>tener tu web?</em></h2>
+  <p>Escríbeme por WhatsApp y arrancamos hoy mismo.</p>
+  <a href="https://wa.me/573142328436?text=Hola,%20vi%20tus%20planes%20de%20p%C3%A1ginas%20web%20y%20me%20interesa%20cotizar" class="wa-btn" target="_blank">
+    💬 Escribir por WhatsApp
+  </a>
+</div>
+
+<footer>© <span id="anio"></span> WebCúcuta · Diseño web profesional en Cúcuta, Norte de Santander</footer>
+
+<script>
+  function showTab(name, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.example-pane').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('pane-' + name).classList.add('active');
+  }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  document.getElementById('anio').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
